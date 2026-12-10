@@ -68,4 +68,4 @@ curl -i -X POST http://127.0.0.1:8000/api/customers \
 
 ## Captures d'écran
 
-À ajouter.
+![Dashboard](docs/screenshots/dashboard.png) 
