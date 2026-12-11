@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
             <div>
-                <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">Analyses / SaaS</p>
+                <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">Sublytic / Analyses</p>
                 <h1 class="mt-1 text-xl font-semibold tracking-tight text-slate-900">Performance</h1>
             </div>
             <p class="text-sm text-slate-500">{{ now()->translatedFormat('d M Y') }}</p>

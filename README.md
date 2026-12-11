@@ -1,10 +1,11 @@
-﻿# SaaS Dashboard
+# Sublytic
 
-Application Laravel de gestion et d’analyse des abonnements SaaS. Elle centralise les clients, les plans, les abonnements, les indicateurs financiers et une API REST protégée par Laravel Sanctum.
+Sublytic est une application Laravel de gestion et d’analyse des abonnements SaaS. Elle centralise les clients, les plans, les abonnements, les indicateurs financiers et une API REST protégée par Laravel Sanctum.
 
 ## Fonctionnalités
 
 - Authentification, inscription, profil et déconnexion.
+- Page d’accueil produit avec présentation des indicateurs et accès direct à l’inscription.
 - Tableau de bord responsive avec abonnements actifs, MRR et taux de résiliation.
 - Graphique Chart.js des nouveaux abonnements par mois.
 - Filtres combinés par plan et période.

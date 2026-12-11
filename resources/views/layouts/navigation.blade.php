@@ -9,7 +9,7 @@
         <div class="flex h-16 items-center justify-between border-b border-white/10 px-6">
             <a href="{{ route('dashboard') }}" class="flex items-center gap-3 text-white" @click="sidebarOpen = false">
                 <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-500 text-base font-bold">S</span>
-                <span class="text-lg font-semibold tracking-tight">saas<span class="text-indigo-400">.flow</span></span>
+                <span class="text-lg font-semibold tracking-tight">Sublytic<span class="text-blue-400">.</span></span>
             </a>
             <button type="button" class="rounded-md p-2 text-slate-400 hover:bg-white/10 lg:hidden" @click="sidebarOpen = false" aria-label="Fermer le menu">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke-width="1.8" stroke-linecap="round"/></svg>

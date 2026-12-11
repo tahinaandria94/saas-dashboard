@@ -26,7 +26,7 @@
                                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke-width="1.8" stroke-linecap="round"/></svg>
                             </button>
                             <div>
-                                <p class="text-sm font-semibold text-slate-900">SaaS Dashboard</p>
+                                <p class="text-sm font-semibold text-slate-900">Sublytic</p>
                                 <p class="hidden text-xs text-slate-500 sm:block">Espace de pilotage</p>
                             </div>
                         </div>
