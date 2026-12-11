@@ -3,36 +3,24 @@
 namespace App\Http\Controllers;
 
 use App\Models\Plan;
-use App\Models\Subscription;
+use App\Services\SubscriptionQuery;
 use App\Services\SubscriptionStats;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
     public function index(
         Request $request,
-        SubscriptionStats $subscriptionStats
-    ) {
+        SubscriptionStats $subscriptionStats,
+        SubscriptionQuery $subscriptionQuery
+    ): View {
         $planId = $request->integer('plan_id');
         $days = $request->integer('days');
 
-        // Récupération des statistiques centralisées
         $stats = $subscriptionStats->getStats($planId, $days);
 
-        // Requête pour les 10 derniers abonnements
-        $base = Subscription::query()
-            ->when($planId > 0, fn ($q) =>
-                $q->where('subscriptions.plan_id', $planId)
-            )
-            ->when($days > 0, fn ($q) =>
-                $q->where(
-                    'subscriptions.started_at',
-                    '>=',
-                    now()->subDays($days)
-                )
-            );
-
-        $latest = (clone $base)
+        $latest = $subscriptionQuery->filtered($planId, $days)
             ->with('customer', 'plan')
             ->latest('started_at')
             ->take(10)

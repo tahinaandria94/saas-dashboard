@@ -2,23 +2,15 @@
 
 namespace App\Services;
 
-use App\Models\Subscription;
+use Illuminate\Support\Facades\DB;
 
 class SubscriptionStats
 {
+    public function __construct(private SubscriptionQuery $subscriptionQuery) {}
+
     public function getStats(int $planId = 0, int $days = 0): array
     {
-        $base = Subscription::query()
-            ->when($planId > 0, fn ($q) =>
-                $q->where('subscriptions.plan_id', $planId)
-            )
-            ->when($days > 0, fn ($q) =>
-                $q->where(
-                    'subscriptions.started_at',
-                    '>=',
-                    now()->subDays($days)
-                )
-            );
+        $base = $this->subscriptionQuery->filtered($planId, $days);
 
         $activeCount = (clone $base)
             ->where('subscriptions.status', 'active')
@@ -39,11 +31,14 @@ class SubscriptionStats
             ->join('plans', 'plans.id', '=', 'subscriptions.plan_id')
             ->sum('plans.price_cents') / 100;
 
+        $monthExpression = DB::connection()->getDriverName() === 'sqlite'
+            ? "strftime('%Y-%m', subscriptions.started_at)"
+            : "DATE_FORMAT(subscriptions.started_at, '%Y-%m')";
+
         $monthly = (clone $base)
-            ->selectRaw(
-                "DATE_FORMAT(started_at, '%Y-%m') as month, COUNT(*) as total"
-            )
-            ->groupBy('month')
+            ->select([])
+            ->selectRaw("$monthExpression as month, COUNT(*) as total")
+            ->groupByRaw($monthExpression)
             ->orderBy('month')
             ->get();
 
