@@ -1,27 +1,29 @@
-# SaaS Dashboard
+﻿# SaaS Dashboard
 
-Tableau de bord SaaS développé avec Laravel : gestion de clients, visualisation des abonnements et API REST sécurisée par token.
+Application Laravel de gestion et d’analyse des abonnements SaaS. Elle centralise les clients, les plans, les abonnements, les indicateurs financiers et une API REST protégée par Laravel Sanctum.
 
 ## Fonctionnalités
 
-- Authentification (inscription, connexion, réinitialisation du mot de passe, profil)
-- Indicateurs clés : abonnés actifs, revenu mensuel, taux de résiliation
-- Filtres par plan et par période, avec bouton de réinitialisation
-- Graphique des nouveaux abonnements par mois (Chart.js)
-- Liste des derniers abonnements (client et plan : Gratuit, Pro, Business)
-- API REST pour gérer les clients, protégée par un token Bearer
+- Authentification, inscription, profil et déconnexion.
+- Tableau de bord responsive avec abonnements actifs, MRR et taux de résiliation.
+- Graphique Chart.js des nouveaux abonnements par mois.
+- Filtres combinés par plan et période.
+- Liste des dix abonnements les plus récents.
+- Export CSV UTF-8 avec BOM, compatible Excel et LibreOffice.
+- API Sanctum pour les clients et les statistiques.
+- Agent Copilot personnalisé dans `.github/agents/saas-dashboard.agent.md`.
 
 ## Technologies
 
-- Laravel 13.45
+- Laravel 13
 - PHP 8.3
-- MySQL
-- Tailwind CSS, Vite, Chart.js
+- MySQL / SQLite pour les tests
+- Blade, Tailwind CSS 4 et Alpine.js
+- Chart.js
+- Laravel Sanctum
+- PHPUnit
 
 ## Installation
-
-1. Crée une base de données MySQL nommée `saas_dashboard` (avec Laragon : HeidiSQL ou phpMyAdmin).
-2. Lance les commandes suivantes :
 
 ```bash
 git clone https://github.com/tahina2/saas-dashboard.git
@@ -30,11 +32,14 @@ composer install
 npm install
 cp .env.example .env
 php artisan key:generate
+php artisan migrate --seed
+npm run dev
+php artisan serve
 ```
 
-3. Dans le fichier `.env`, règle la connexion à la base :
+Pour MySQL, configurez `.env` :
 
-```
+```dotenv
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
@@ -43,29 +48,72 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-4. Crée les tables, remplis-les de données de démonstration et démarre le site :
+## Dashboard
 
-```bash
-php artisan migrate --seed
-npm run dev
-php artisan serve
+Le tableau de bord est disponible sur `/dashboard` après authentification.
+
+Les filtres peuvent être appliqués avec :
+
+- `?plan_id=1`
+- `?days=30`
+- `?plan_id=1&days=30`
+
+L’export reprend les mêmes filtres :
+
+```text
+/subscriptions/export?plan_id=1&days=30
 ```
 
-## Utilisation de l'API
+## API REST
 
-Créer un client (`POST /api/customers`) :
+Toutes les routes API ci-dessous utilisent `auth:sanctum`.
+
+| Méthode | Endpoint | Fonction |
+|---|---|---|
+| GET | `/api/customers` | Liste paginée des clients |
+| GET | `/api/customers/{id}` | Détails d’un client |
+| POST | `/api/customers` | Création d’un client |
+| PATCH/PUT | `/api/customers/{id}` | Modification d’un client |
+| DELETE | `/api/customers/{id}` | Suppression d’un client |
+| GET | `/api/stats` | Statistiques SaaS |
+
+Ajoutez le jeton dans l’en-tête Bearer :
+
+```bash
+curl -i http://127.0.0.1:8000/api/customers \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer VOTRE_TOKEN"
+```
+
+Exemple de création :
 
 ```bash
 curl -i -X POST http://127.0.0.1:8000/api/customers \
   -H "Accept: application/json" \
-  -H "Content-Type: application/json" \
   -H "Authorization: Bearer VOTRE_TOKEN" \
-  -d '{"name": "Test Client", "email": "test@exemple.com", "company": "Ma société"}'
+  -H "Content-Type: application/json" \
+  -d '{"name":"Test Client","email":"test@example.com","company":"Société Test"}'
 ```
 
-- Succès : `201 Created`, avec le client créé en JSON.
-- Si `name` ou `email` manque : `422 Unprocessable Content`, avec le détail des erreurs.
+Filtres de `/api/stats` :
 
-## Captures d'écran
+- `/api/stats`
+- `/api/stats?plan_id=1`
+- `/api/stats?days=30`
+- `/api/stats?plan_id=1&days=30`
 
-![Dashboard](docs/screenshots/dashboard.png) 
+## Tests
+
+```bash
+php artisan test --compact
+npm run build
+vendor/bin/pint --dirty --format agent
+```
+
+## Capture du dashboard
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+## Git
+
+Les fonctionnalités sont livrées sous forme de commits fonctionnels distincts. Le fichier `.env`, les dépendances locales et les artefacts temporaires doivent rester hors du dépôt.
