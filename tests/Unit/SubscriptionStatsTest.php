@@ -7,11 +7,19 @@ use App\Models\Plan;
 use App\Models\Subscription;
 use App\Services\SubscriptionStats;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
 class SubscriptionStatsTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function tearDown(): void
+    {
+        Carbon::setTestNow();
+
+        parent::tearDown();
+    }
 
     public function test_it_calculates_active_subscriptions_mrr_churn_and_monthly_totals(): void
     {
@@ -83,5 +91,35 @@ class SubscriptionStatsTest extends TestCase
         $this->assertSame(0.0, $stats['churnRate']);
         $this->assertEquals(19.0, $stats['mrr']);
         $this->assertSame(1, $stats['chartData']->sum());
+    }
+
+    public function test_it_builds_monthly_mrr_and_active_subscription_series(): void
+    {
+        Carbon::setTestNow('2026-12-11 12:00:00');
+
+        $pro = Plan::create(['name' => 'Pro', 'price_cents' => 1900]);
+        $business = Plan::create(['name' => 'Business', 'price_cents' => 4900]);
+        $customer = Customer::factory()->create();
+
+        foreach ([
+            [$pro, 'active', '2026-11-15', null],
+            [$pro, 'canceled', '2026-11-01', '2026-12-03'],
+            [$business, 'active', '2026-12-05', null],
+        ] as [$plan, $status, $startedAt, $canceledAt]) {
+            Subscription::create([
+                'customer_id' => $customer->id,
+                'plan_id' => $plan->id,
+                'status' => $status,
+                'started_at' => $startedAt,
+                'canceled_at' => $canceledAt,
+            ]);
+        }
+
+        $stats = app(SubscriptionStats::class)->getStats();
+
+        $this->assertSame(['2026-11', '2026-12'], $stats['chartLabels']->all());
+        $this->assertSame([38.0, 68.0], $stats['mrrChartData']->all());
+        $this->assertSame([2, 2], $stats['activeChartData']->all());
+        $this->assertSame([0, 1], $stats['canceledChartData']->all());
     }
 }
