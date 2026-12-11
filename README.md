@@ -5,9 +5,11 @@ Sublytic est une application Laravel de gestion et d’analyse des abonnements S
 ## Fonctionnalités
 
 - Authentification, inscription, profil et déconnexion.
-- Page d’accueil produit avec présentation des indicateurs et accès direct à l’inscription.
-- Tableau de bord responsive avec abonnements actifs, MRR et taux de résiliation.
-- Graphique Chart.js des nouveaux abonnements par mois.
+- Page d’accueil Sublytic avec présentation des fonctionnalités et accès direct au compte.
+- Écrans d’authentification responsives et cohérents avec l’identité Sublytic.
+- Tableau de bord responsive avec MRR, abonnés actifs, résiliations et nouvelles inscriptions.
+- Graphique Chart.js du MRR, de l’ARR et de l’activité mensuelle.
+- Activité récente, derniers abonnements et classement des offres par revenu actif.
 - Filtres combinés par plan et période.
 - Liste des dix abonnements les plus récents.
 - Export CSV UTF-8 avec BOM, compatible Excel et LibreOffice.

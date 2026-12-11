@@ -32,6 +32,11 @@ class DashboardPerformanceTest extends TestCase
             ->assertSee('Performance')
             ->assertSee('ARR')
             ->assertSee('performanceChart')
+            ->assertSee('Nouvelles inscriptions')
+            ->assertSee('Meilleures offres')
+            ->assertSee('Activité récente')
+            ->assertSee('Pro')
+            ->assertSee('a rejoint le plan')
             ->assertSee('Revenu mensuel récurrent (MRR)');
     }
 

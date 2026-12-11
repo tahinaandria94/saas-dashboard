@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Plan;
+use App\Models\Subscription;
 use App\Services\SubscriptionQuery;
 use App\Services\SubscriptionStats;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Query\JoinClause;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
@@ -60,15 +62,53 @@ class DashboardController extends Controller
             ->take(10)
             ->get();
 
+        $activities = $subscriptionQuery->filtered($planId, $days)
+            ->with('customer', 'plan')
+            ->orderByRaw(
+                "CASE WHEN subscriptions.status = 'canceled' AND subscriptions.canceled_at IS NOT NULL
+                    THEN subscriptions.canceled_at ELSE subscriptions.created_at END DESC"
+            )
+            ->take(5)
+            ->get()
+            ->map(fn (Subscription $subscription): array => [
+                'customer' => $subscription->customer->name,
+                'plan' => $subscription->plan->name,
+                'action' => $subscription->status === 'canceled' ? 'a résilié son abonnement' : 'a rejoint le plan',
+                'status' => $subscription->status,
+                'date' => $subscription->status === 'canceled' && $subscription->canceled_at
+                    ? $subscription->canceled_at
+                    : $subscription->created_at,
+            ]);
+
+        $topPlans = Plan::query()
+            ->leftJoin('subscriptions', function (JoinClause $join) use ($days): void {
+                $join->on('subscriptions.plan_id', '=', 'plans.id');
+
+                if ($days > 0) {
+                    $join->where('subscriptions.started_at', '>=', now()->subDays($days));
+                }
+            })
+            ->when($planId > 0, fn ($query) => $query->where('plans.id', $planId))
+            ->select('plans.id', 'plans.name', 'plans.price_cents')
+            ->selectRaw("COUNT(CASE WHEN subscriptions.status = 'active' THEN 1 END) as active_subscriptions")
+            ->selectRaw("COALESCE(SUM(CASE WHEN subscriptions.status = 'active' THEN plans.price_cents ELSE 0 END), 0) as monthly_revenue_cents")
+            ->groupBy('plans.id', 'plans.name', 'plans.price_cents')
+            ->orderByDesc('monthly_revenue_cents')
+            ->orderBy('plans.name')
+            ->take(5)
+            ->get();
+
         $plans = Plan::orderBy('name')->get();
+        $maxPlanRevenue = $topPlans->max('monthly_revenue_cents') ?? 0;
         $chartValue = $metricDetails[$metric]['value'];
         $chartData = $metricDetails[$metric]['series'];
         $chartTitle = $metricDetails[$metric]['label'];
         $chartFormat = $metricDetails[$metric]['format'];
+        $newSignupCount = $stats['chartData']->sum();
 
         return view('dashboard', array_merge(
             $stats,
-            compact('latest', 'plans', 'planId', 'days', 'metric', 'chartValue', 'chartData', 'chartTitle', 'chartFormat')
+            compact('latest', 'activities', 'topPlans', 'maxPlanRevenue', 'plans', 'planId', 'days', 'metric', 'chartValue', 'chartData', 'chartTitle', 'chartFormat', 'newSignupCount')
         ));
     }
 }

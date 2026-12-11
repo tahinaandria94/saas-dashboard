@@ -85,132 +85,227 @@
                     </form>
                 </section>
 
-                <section id="insights" aria-label="Indicateurs clés" class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <section id="insights" aria-label="Indicateurs clés" class="grid grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-4">
                     <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                        <p class="text-sm font-medium text-slate-500">Abonnements actifs</p>
-                        <p class="mt-2 text-2xl font-semibold tracking-tight text-slate-900">{{ number_format($activeCount, 0, ',', ' ') }}</p>
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-slate-500">Revenu mensuel</p>
+                                <p class="mt-2 text-2xl font-semibold tracking-tight text-slate-900">{{ number_format($mrr, 2, ',', ' ') }} <span class="text-base font-medium text-slate-500">€</span></p>
+                                <p class="mt-1 text-xs text-slate-400">Revenu récurrent (MRR)</p>
+                            </div>
+                            <span class="rounded-lg bg-blue-50 p-2.5 text-blue-600"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 2v20m5-15H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+                        </div>
                     </article>
                     <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                        <p class="text-sm font-medium text-slate-500">Revenu mensuel récurrent</p>
-                        <p class="mt-2 text-2xl font-semibold tracking-tight text-slate-900">{{ number_format($mrr, 2, ',', ' ') }} <span class="text-base font-medium text-slate-500">€</span></p>
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-slate-500">Abonnés actifs</p>
+                                <p class="mt-2 text-2xl font-semibold tracking-tight text-slate-900">{{ number_format($activeCount, 0, ',', ' ') }}</p>
+                                <p class="mt-1 text-xs text-slate-400">Abonnements en cours</p>
+                            </div>
+                            <span class="rounded-lg bg-emerald-50 p-2.5 text-emerald-600"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m16 0v-2a4 4 0 0 0-3-3.9M14 3.1a4 4 0 0 1 0 7.8M12 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        </div>
                     </article>
                     <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-                        <p class="text-sm font-medium text-slate-500">Taux de résiliation</p>
-                        <p class="mt-2 text-2xl font-semibold tracking-tight text-slate-900">{{ number_format($churnRate, 1, ',', ' ') }} <span class="text-base font-medium text-slate-500">%</span></p>
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-slate-500">Taux de résiliation</p>
+                                <p class="mt-2 text-2xl font-semibold tracking-tight text-slate-900">{{ number_format($churnRate, 1, ',', ' ') }} <span class="text-base font-medium text-slate-500">%</span></p>
+                                <p class="mt-1 text-xs text-slate-400">Sur la période sélectionnée</p>
+                            </div>
+                            <span class="rounded-lg bg-rose-50 p-2.5 text-rose-600"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 3v18h18M7 14l4-4 4 4 6-7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        </div>
+                    </article>
+                    <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-slate-500">Nouvelles inscriptions</p>
+                                <p class="mt-2 text-2xl font-semibold tracking-tight text-slate-900">{{ number_format($newSignupCount, 0, ',', ' ') }}</p>
+                                <p class="mt-1 text-xs text-slate-400">Depuis le début de la période</p>
+                            </div>
+                            <span class="rounded-lg bg-violet-50 p-2.5 text-violet-600"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 5v14m-7-7h14" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+                        </div>
                     </article>
                 </section>
 
-                <section id="performance" class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-                    <div class="flex flex-col gap-4 border-b border-slate-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-                        <div>
-                            <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">{{ $chartFormat === 'currency' ? 'Revenus' : 'Abonnements' }}</p>
-                            <h2 class="mt-1 text-base font-semibold text-slate-900">{{ $chartTitle }}</h2>
-                            <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-900">
-                                @if ($chartFormat === 'currency')
-                                    {{ number_format($chartValue, 2, ',', ' ') }} €
-                                @else
-                                    {{ number_format($chartValue, 0, ',', ' ') }}
-                                @endif
-                            </p>
-                        </div>
-                        <div class="flex items-center gap-2 self-start sm:self-center">
-                            <span class="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-600">
+                <div class="grid gap-5 xl:grid-cols-[minmax(0,1.65fr)_minmax(19rem,0.85fr)]">
+                    <section id="performance" class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+                        <div class="flex flex-col gap-4 border-b border-slate-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">{{ $chartFormat === 'currency' ? 'Revenus' : 'Abonnements' }}</p>
+                                <h2 class="mt-1 text-base font-semibold text-slate-900">{{ $chartTitle }}</h2>
+                                <p class="mt-2 text-2xl font-semibold tracking-tight text-slate-900">
+                                    @if ($chartFormat === 'currency')
+                                        {{ number_format($chartValue, 2, ',', ' ') }} €
+                                    @else
+                                        {{ number_format($chartValue, 0, ',', ' ') }}
+                                    @endif
+                                </p>
+                            </div>
+                            <span class="inline-flex items-center gap-2 self-start rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-600 sm:self-center">
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2" stroke-width="1.7"/><path d="M16 2v4M8 2v4M3 10h18" stroke-width="1.7" stroke-linecap="round"/></svg>
                                 {{ $days ? $days.' derniers jours' : 'Toute la période' }}
                             </span>
                         </div>
-                    </div>
 
-                    <div class="px-4 pb-5 pt-4 sm:px-6">
-                        <div class="h-72 sm:h-80">
-                            @if ($chartLabels->isNotEmpty())
-                                <canvas id="performanceChart" role="img" aria-label="Graphique de {{ strtolower($chartTitle) }}"></canvas>
-                            @else
-                                <div class="flex h-full items-center justify-center rounded-lg bg-slate-50 text-sm text-slate-500">
-                                    Aucune donnée ne correspond à cette période.
-                                </div>
-                            @endif
+                        <div class="px-4 pb-5 pt-4 sm:px-6">
+                            <div class="h-64 sm:h-72">
+                                @if ($chartLabels->isNotEmpty())
+                                    <canvas id="performanceChart" role="img" aria-label="Graphique de {{ strtolower($chartTitle) }}"></canvas>
+                                @else
+                                    <div class="flex h-full items-center justify-center rounded-lg bg-slate-50 text-sm text-slate-500">Aucune donnée ne correspond à cette période.</div>
+                                @endif
+                            </div>
                         </div>
-                    </div>
 
-                    @if ($chartLabels->isNotEmpty())
-                        <div class="overflow-x-auto border-t border-slate-100">
-                            <table class="min-w-full text-left text-xs">
-                                <thead class="bg-slate-50 text-[11px] font-medium text-slate-500">
+                        @if ($chartLabels->isNotEmpty())
+                            <div class="overflow-x-auto border-t border-slate-100">
+                                <table class="min-w-full text-left text-xs">
+                                    <thead class="bg-slate-50 text-[11px] font-medium text-slate-500">
+                                        <tr>
+                                            <th scope="col" class="sticky left-0 min-w-36 bg-slate-50 px-5 py-3 font-medium sm:px-6">Détail</th>
+                                            @foreach ($chartLabels as $label)
+                                                <th scope="col" class="min-w-20 px-3 py-3 font-medium">{{ \Illuminate\Support\Carbon::createFromFormat('Y-m', $label)->translatedFormat('M y') }}</th>
+                                            @endforeach
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100 text-slate-700">
+                                        <tr>
+                                            <th scope="row" class="sticky left-0 bg-white px-5 py-3 font-medium text-slate-600 sm:px-6">Nouveaux</th>
+                                            @foreach ($chartData as $value)
+                                                <td class="px-3 py-3">{{ number_format($value, 0, ',', ' ') }}</td>
+                                            @endforeach
+                                        </tr>
+                                        <tr>
+                                            <th scope="row" class="sticky left-0 bg-white px-5 py-3 font-medium text-slate-600 sm:px-6">Résiliations</th>
+                                            @foreach ($canceledChartData as $value)
+                                                <td class="px-3 py-3 text-rose-600">{{ number_format($value, 0, ',', ' ') }}</td>
+                                            @endforeach
+                                        </tr>
+                                        <tr>
+                                            <th scope="row" class="sticky left-0 bg-white px-5 py-3 font-medium text-slate-600 sm:px-6">MRR</th>
+                                            @foreach ($mrrChartData as $value)
+                                                <td class="px-3 py-3 font-medium text-emerald-700">{{ number_format($value, 0, ',', ' ') }} €</td>
+                                            @endforeach
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        @endif
+                    </section>
+
+                    <section class="rounded-xl border border-slate-200 bg-white shadow-sm">
+                        <div class="flex items-center justify-between border-b border-slate-100 px-5 py-5">
+                            <div>
+                                <h2 class="text-base font-semibold text-slate-900">Activité récente</h2>
+                                <p class="mt-1 text-xs text-slate-500">Derniers changements d’abonnement</p>
+                            </div>
+                            <span class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-500">{{ $activities->count() }}</span>
+                        </div>
+                        <div class="divide-y divide-slate-100 px-5">
+                            @forelse ($activities as $activity)
+                                <article class="flex gap-3 py-4">
+                                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full {{ $activity['status'] === 'canceled' ? 'bg-rose-50 text-rose-600' : 'bg-blue-50 text-blue-600' }}">
+                                        @if ($activity['status'] === 'canceled')
+                                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 12h14" stroke-width="2" stroke-linecap="round"/></svg>
+                                        @else
+                                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 5v14m-7-7h14" stroke-width="2" stroke-linecap="round"/></svg>
+                                        @endif
+                                    </span>
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-sm leading-5 text-slate-700"><span class="font-semibold text-slate-900">{{ $activity['customer'] }}</span> {{ $activity['action'] }} <span class="font-medium">{{ $activity['plan'] }}</span></p>
+                                        <p class="mt-1 text-xs text-slate-400">{{ $activity['date']->diffForHumans() }}</p>
+                                    </div>
+                                </article>
+                            @empty
+                                <p class="py-10 text-center text-sm text-slate-500">L’activité apparaîtra ici après vos premières inscriptions.</p>
+                            @endforelse
+                        </div>
+                    </section>
+                </div>
+
+                <div class="grid gap-5 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+                    <section class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+                        <div class="flex items-center justify-between px-5 py-5 sm:px-6">
+                            <div>
+                                <h2 class="text-base font-semibold text-slate-900">Meilleures offres</h2>
+                                <p class="mt-1 text-sm text-slate-500">Classement selon le revenu mensuel actif</p>
+                            </div>
+                            <span class="text-xs font-medium text-slate-400">Top {{ $topPlans->count() }}</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full text-left text-sm">
+                                <thead class="border-y border-slate-100 bg-slate-50 text-xs font-medium text-slate-500">
                                     <tr>
-                                        <th scope="col" class="sticky left-0 min-w-40 bg-slate-50 px-5 py-3 font-medium sm:px-6">Détail</th>
-                                        @foreach ($chartLabels as $label)
-                                            <th scope="col" class="min-w-24 px-4 py-3 font-medium">{{ \Illuminate\Support\Carbon::createFromFormat('Y-m', $label)->translatedFormat('M Y') }}</th>
-                                        @endforeach
+                                        <th scope="col" class="px-5 py-3 sm:px-6">Offre</th>
+                                        <th scope="col" class="px-4 py-3 text-right">Abonnés</th>
+                                        <th scope="col" class="px-5 py-3 text-right sm:px-6">Revenu / mois</th>
                                     </tr>
                                 </thead>
-                                <tbody class="divide-y divide-slate-100 text-slate-700">
-                                    <tr>
-                                        <th scope="row" class="sticky left-0 bg-white px-5 py-3 font-medium text-slate-600 sm:px-6">Nouveaux</th>
-                                        @foreach ($chartData as $value)
-                                            <td class="px-4 py-3">{{ number_format($value, 0, ',', ' ') }}</td>
-                                        @endforeach
-                                    </tr>
-                                    <tr>
-                                        <th scope="row" class="sticky left-0 bg-white px-5 py-3 font-medium text-slate-600 sm:px-6">Résiliations</th>
-                                        @foreach ($canceledChartData as $value)
-                                            <td class="px-4 py-3 text-rose-600">{{ number_format($value, 0, ',', ' ') }}</td>
-                                        @endforeach
-                                    </tr>
-                                    <tr>
-                                        <th scope="row" class="sticky left-0 bg-white px-5 py-3 font-medium text-slate-600 sm:px-6">MRR</th>
-                                        @foreach ($mrrChartData as $value)
-                                            <td class="px-4 py-3 font-medium text-emerald-700">{{ number_format($value, 2, ',', ' ') }} €</td>
-                                        @endforeach
-                                    </tr>
+                                <tbody class="divide-y divide-slate-100">
+                                    @forelse ($topPlans as $topPlan)
+                                        <tr>
+                                            <td class="px-5 py-4 sm:px-6">
+                                                <div class="flex items-center gap-3">
+                                                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-50 text-xs font-bold text-indigo-700">{{ mb_substr($topPlan->name, 0, 1) }}</span>
+                                                    <span class="font-medium text-slate-800">{{ $topPlan->name }}</span>
+                                                </div>
+                                                <div class="ml-11 mt-2 h-1.5 max-w-36 overflow-hidden rounded-full bg-slate-100">
+                                                    <span class="block h-full rounded-full bg-indigo-500" style="width: {{ $maxPlanRevenue > 0 ? round($topPlan->monthly_revenue_cents / $maxPlanRevenue * 100) : 0 }}%"></span>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-4 text-right text-slate-600">{{ number_format($topPlan->active_subscriptions, 0, ',', ' ') }}</td>
+                                            <td class="px-5 py-4 text-right font-medium text-slate-800 sm:px-6">{{ number_format($topPlan->monthly_revenue_cents / 100, 2, ',', ' ') }} €</td>
+                                        </tr>
+                                    @empty
+                                        <tr><td colspan="3" class="px-6 py-10 text-center text-sm text-slate-500">Aucune offre n’est encore configurée.</td></tr>
+                                    @endforelse
                                 </tbody>
                             </table>
                         </div>
-                    @endif
-                </section>
+                    </section>
 
-                <section id="latest-subscriptions" class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-                    <div class="flex items-center justify-between px-5 py-5 sm:px-6">
-                        <div>
-                            <h2 class="text-base font-semibold text-slate-900">Derniers abonnements</h2>
-                            <p class="mt-1 text-sm text-slate-500">Activité récente des clients et des offres.</p>
+                    <section id="latest-subscriptions" class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+                        <div class="flex items-center justify-between px-5 py-5 sm:px-6">
+                            <div>
+                                <h2 class="text-base font-semibold text-slate-900">Derniers abonnements</h2>
+                                <p class="mt-1 text-sm text-slate-500">Les dix dernières souscriptions</p>
+                            </div>
+                            <span class="text-sm text-slate-500">{{ $latest->count() }} résultats</span>
                         </div>
-                        <span class="text-sm text-slate-500">{{ $latest->count() }} résultat{{ $latest->count() > 1 ? 's' : '' }}</span>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
-                            <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
-                                <tr>
-                                    <th scope="col" class="px-5 py-3.5 sm:px-6">Client</th>
-                                    <th scope="col" class="px-5 py-3.5">Offre</th>
-                                    <th scope="col" class="px-5 py-3.5">Statut</th>
-                                    <th scope="col" class="px-5 py-3.5 sm:px-6">Date de début</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-100">
-                                @forelse ($latest as $subscription)
-                                    <tr class="transition hover:bg-slate-50/80">
-                                        <td class="whitespace-nowrap px-5 py-4 sm:px-6">
-                                            <p class="font-medium text-slate-900">{{ $subscription->customer->name }}</p>
-                                            <p class="mt-0.5 text-xs text-slate-500">{{ $subscription->customer->email }}</p>
-                                        </td>
-                                        <td class="whitespace-nowrap px-5 py-4 text-slate-700">{{ $subscription->plan->name }}</td>
-                                        <td class="whitespace-nowrap px-5 py-4">
-                                            @if ($subscription->status === 'active')
-                                                <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Actif</span>
-                                            @else
-                                                <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600"><span class="h-1.5 w-1.5 rounded-full bg-slate-400"></span>Résilié</span>
-                                            @endif
-                                        </td>
-                                        <td class="whitespace-nowrap px-5 py-4 text-slate-600 sm:px-6">{{ $subscription->started_at->format('d/m/Y') }}</td>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+                                <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                                    <tr>
+                                        <th scope="col" class="px-5 py-3.5 sm:px-6">Client</th>
+                                        <th scope="col" class="px-5 py-3.5">Offre</th>
+                                        <th scope="col" class="px-5 py-3.5">Statut</th>
                                     </tr>
-                                @empty
-                                    <tr><td colspan="4" class="px-6 py-12 text-center text-sm text-slate-500">Aucun abonnement trouvé pour ces filtres.</td></tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
-                </section>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    @forelse ($latest as $subscription)
+                                        <tr class="transition hover:bg-slate-50/80">
+                                            <td class="whitespace-nowrap px-5 py-4 sm:px-6">
+                                                <p class="font-medium text-slate-900">{{ $subscription->customer->name }}</p>
+                                                <p class="mt-0.5 text-xs text-slate-500">{{ $subscription->customer->email }}</p>
+                                            </td>
+                                            <td class="whitespace-nowrap px-5 py-4 text-slate-700">{{ $subscription->plan->name }}</td>
+                                            <td class="whitespace-nowrap px-5 py-4">
+                                                @if ($subscription->status === 'active')
+                                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Actif</span>
+                                                @else
+                                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600"><span class="h-1.5 w-1.5 rounded-full bg-slate-400"></span>Résilié</span>
+                                                @endif
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <tr><td colspan="3" class="px-6 py-10 text-center text-sm text-slate-500">Aucun abonnement trouvé pour ces filtres.</td></tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
             </div>
         </div>
     </div>
