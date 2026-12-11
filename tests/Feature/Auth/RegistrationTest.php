@@ -13,7 +13,11 @@ class RegistrationTest extends TestCase
     {
         $response = $this->get('/register');
 
-        $response->assertStatus(200);
+        $response->assertOk()
+            ->assertSee('Sublytic')
+            ->assertSee('Créer votre compte')
+            ->assertSee('Adresse e-mail professionnelle')
+            ->assertSee(route('login'));
     }
 
     public function test_new_users_can_register(): void
