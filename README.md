@@ -135,4 +135,22 @@ curl -i -X POST http://127.0.0.1:8000/api/customers \
 
 ## Captures d'écran
 
-À ajouter.
+### Page d'accueil
+
+![Page d'accueil Sublytic](docs/screenshots/landing-page.png)
+
+### Aperçu des indicateurs
+
+![Aperçu de la performance et des revenus](docs/screenshots/performance-overview.png)
+
+### Connexion
+
+![Écran de connexion](docs/screenshots/login.png)
+
+### Inscription
+
+![Écran de création de compte](docs/screenshots/register.png)
+
+### Tableau de bord
+
+![Tableau de bord Sublytic](docs/screenshots/dashboard-interface.png)
