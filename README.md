@@ -130,51 +130,9 @@ curl -i -X POST http://127.0.0.1:8000/api/customers \
   -d '{"name":"Client exemple","email":"client@example.com","company":"Société exemple"}'
 ```
 
-`/api/stats` accepte ces filtres facultatifs :
+- Succès : `201 Created`, avec le client créé en JSON.
+- Si `name` ou `email` manque : `422 Unprocessable Content`, avec le détail des erreurs.
 
-- `/api/stats`
-- `/api/stats?plan_id=1`
-- `/api/stats?days=30`
-- `/api/stats?plan_id=1&days=30`
+## Captures d'écran
 
-### Connexion à Shopify ou à un autre service
-
-L’API actuelle permet à un programme externe d’appeler Sublytic avec un jeton Sanctum. Elle ne connecte pas encore Sublytic à Shopify et ne fournit pas de flux OAuth, de synchronisation automatique ou de réception de webhooks Shopify.
-
-Une intégration native à la manière d’une application Shopify nécessite un flux distinct : l’utilisateur autorise l’application sur la plateforme, le service échange le code d’autorisation contre un jeton du fournisseur et le conserve de manière sécurisée, puis synchronise les données au moyen de l’API du fournisseur et, si nécessaire, de webhooks vérifiés. Les autres plateformes ont leurs propres mécanismes d’autorisation et leurs propres API. Il faudra développer ces étapes et définir la correspondance avec les clients, plans et abonnements Sublytic.
-
-> **Limite importante avant toute intégration réelle :** les clients et les statistiques ne sont actuellement pas isolés par utilisateur, compte ou boutique. Un jeton Sanctum valide peut donc accéder aux données globales de cette installation, et non à un espace dédié à une boutique. Cette API convient aux essais dans un environnement de développement avec des données de test ; ne l’exposez pas à plusieurs clients ou boutiques en production avant d’ajouter l’isolation des données, des permissions adaptées, la gestion sécurisée des jetons et les protections propres aux webhooks.
-
-## Aperçus de l’interface
-
-### Page d’accueil
-
-![Page d’accueil Sublytic](docs/screenshots/landing-page.png)
-
-### Aperçu des indicateurs
-
-![Aperçu de la performance sur la page d’accueil](docs/screenshots/performance-overview.png)
-
-### Connexion
-
-![Écran de connexion](docs/screenshots/login.png)
-
-### Inscription
-
-![Écran de création de compte](docs/screenshots/register.png)
-
-### Tableau de bord
-
-![Tableau de bord Sublytic](docs/screenshots/dashboard-interface.png)
-
-## Tests
-
-```bash
-php artisan test --compact
-npm run build
-vendor/bin/pint --dirty --format agent
-```
-
-## Git
-
-Les fonctionnalités sont livrées sous forme de commits fonctionnels distincts. Le fichier `.env`, les dépendances locales et les artefacts temporaires doivent rester hors du dépôt.
+À ajouter.
