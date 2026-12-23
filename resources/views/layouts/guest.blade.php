@@ -5,8 +5,12 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <title>{{ config('app.name', 'Sublytic') }}</title>
+        <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="min-h-screen bg-white font-sans antialiased text-slate-900">
@@ -16,9 +20,8 @@
                 <div class="absolute -right-36 top-28 h-[30rem] w-[30rem] rounded-full border border-white/5"></div>
                 <div class="absolute -right-12 top-52 h-80 w-80 rounded-full border border-white/5"></div>
 
-                <a href="{{ route('home') }}" class="relative z-10 inline-flex w-fit items-center gap-3">
-                    <x-application-logo class="h-10 w-10"/>
-                    <span class="text-xl font-bold tracking-tight">Sublytic<span class="text-blue-400">.</span></span>
+                <a href="{{ route('home') }}" class="relative z-10 inline-flex w-fit items-center rounded-xl bg-white px-2 py-1">
+                    <x-application-logo class="h-12 w-auto"/>
                 </a>
 
                 <div class="relative z-10 max-w-xl py-12">
@@ -53,14 +56,13 @@
                     </div>
                 </div>
 
-                <p class="relative z-10 text-xs text-slate-500">© {{ now()->year }} Sublytic · Subscription Analytics</p>
+                <x-site-copyright class="relative z-10 text-slate-400" />
             </aside>
 
             <main class="flex min-h-screen flex-col px-5 py-6 sm:px-10 lg:px-14 xl:px-20">
                 <header class="flex items-center justify-between">
-                    <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5 lg:invisible">
-                        <x-application-logo class="h-9 w-9"/>
-                        <span class="text-lg font-bold tracking-tight text-slate-950">Sublytic<span class="text-blue-600">.</span></span>
+                    <a href="{{ route('home') }}" class="inline-flex items-center lg:invisible">
+                        <x-application-logo class="h-10 w-auto"/>
                     </a>
                     <a href="{{ route('home') }}" class="ml-auto text-sm font-medium text-slate-500 transition hover:text-blue-600">Retour à l’accueil</a>
                 </header>

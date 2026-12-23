@@ -5,18 +5,21 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta name="description" content="Sublytic rassemble vos abonnements, vos revenus récurrents et vos indicateurs clés dans un seul tableau de bord.">
+        <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
         <title>Sublytic — L'intelligence de vos revenus récurrents</title>
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="bg-white font-sans antialiased text-slate-900">
         <div x-data="{ menuOpen: false }" class="overflow-hidden">
             <header class="relative z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur">
                 <nav class="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8" aria-label="Navigation principale">
-                    <a href="{{ route('home') }}" class="flex items-center gap-3" aria-label="Sublytic, accueil">
-                        <x-application-logo class="h-10 w-10" />
-                        <span class="text-xl font-bold tracking-tight text-slate-950">Sublytic<span class="text-blue-600">.</span></span>
+                    <a href="{{ route('home') }}" class="flex items-center" aria-label="Sublytic, accueil">
+                        <x-application-logo class="h-12 w-auto" />
                     </a>
 
                     <div class="hidden items-center gap-8 md:flex">
@@ -35,8 +38,8 @@
                     </div>
 
                     <button type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 md:hidden" @click="menuOpen = !menuOpen" :aria-expanded="menuOpen.toString()" aria-label="Ouvrir la navigation">
-                        <svg x-show="!menuOpen" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke-width="1.8" stroke-linecap="round"/></svg>
-                        <svg x-cloak x-show="menuOpen" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        <x-material-icon x-show="!menuOpen" name="menu" class="h-5 w-5" />
+                        <x-material-icon x-cloak x-show="menuOpen" name="close" class="h-5 w-5" />
                     </button>
                 </nav>
 
@@ -90,9 +93,9 @@
                                 @endauth
                             </div>
                             <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-medium text-slate-400">
-                                <span class="inline-flex items-center gap-2"><svg class="h-4 w-4 text-emerald-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.25 7.31a1 1 0 0 1-1.42.002L3.29 9.266a1 1 0 1 1 1.42-1.412l4.04 4.06 6.54-6.618a1 1 0 0 1 1.414-.006Z" clip-rule="evenodd"/></svg>Indicateurs lisibles</span>
-                                <span class="inline-flex items-center gap-2"><svg class="h-4 w-4 text-emerald-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.25 7.31a1 1 0 0 1-1.42.002L3.29 9.266a1 1 0 1 1 1.42-1.412l4.04 4.06 6.54-6.618a1 1 0 0 1 1.414-.006Z" clip-rule="evenodd"/></svg>Filtres en un clic</span>
-                                <span class="inline-flex items-center gap-2"><svg class="h-4 w-4 text-emerald-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.25 7.31a1 1 0 0 1-1.42.002L3.29 9.266a1 1 0 1 1 1.42-1.412l4.04 4.06 6.54-6.618a1 1 0 0 1 1.414-.006Z" clip-rule="evenodd"/></svg>Export CSV prêt à l’emploi</span>
+                                <span class="inline-flex items-center gap-2"><x-material-icon name="check_circle" class="h-4 w-4 text-base text-emerald-400" />Indicateurs lisibles</span>
+                                <span class="inline-flex items-center gap-2"><x-material-icon name="check_circle" class="h-4 w-4 text-base text-emerald-400" />Filtres en un clic</span>
+                                <span class="inline-flex items-center gap-2"><x-material-icon name="check_circle" class="h-4 w-4 text-base text-emerald-400" />Export CSV prêt à l’emploi</span>
                             </div>
                         </div>
 
@@ -174,32 +177,32 @@
 
                     <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                         <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-                            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 2v20m5-15H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+                            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600"><x-material-icon name="payments" class="h-5 w-5" /></span>
                             <h3 class="mt-5 text-base font-semibold text-slate-900">MRR & ARR</h3>
                             <p class="mt-2 text-sm leading-6 text-slate-600">Suivez le revenu récurrent mensuel et annuel à partir de vos abonnements actifs.</p>
                         </article>
                         <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-                            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50 text-violet-600"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 3v18h18M7 14l4-4 4 4 6-7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-50 text-violet-600"><x-material-icon name="monitoring" class="h-5 w-5" /></span>
                             <h3 class="mt-5 text-base font-semibold text-slate-900">Tendances lisibles</h3>
                             <p class="mt-2 text-sm leading-6 text-slate-600">Visualisez l’évolution des revenus, des inscriptions et des résiliations dans le temps.</p>
                         </article>
                         <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-                            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m16 0v-2a4 4 0 0 0-3-3.9M14 3.1a4 4 0 0 1 0 7.8M12 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600"><x-material-icon name="groups" class="h-5 w-5" /></span>
                             <h3 class="mt-5 text-base font-semibold text-slate-900">Clients & abonnements</h3>
                             <p class="mt-2 text-sm leading-6 text-slate-600">Retrouvez les clients, les offres associées et les statuts récents dans une seule vue.</p>
                         </article>
                         <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-                            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-600"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 5h16M7 12h10m-7 7h4" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+                            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-600"><x-material-icon name="filter_list" class="h-5 w-5" /></span>
                             <h3 class="mt-5 text-base font-semibold text-slate-900">Filtres utiles</h3>
                             <p class="mt-2 text-sm leading-6 text-slate-600">Explorez vos indicateurs par offre et par période, sans perdre votre contexte.</p>
                         </article>
                         <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-                            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-50 text-rose-600"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-50 text-rose-600"><x-material-icon name="download" class="h-5 w-5" /></span>
                             <h3 class="mt-5 text-base font-semibold text-slate-900">Export prêt à partager</h3>
                             <p class="mt-2 text-sm leading-6 text-slate-600">Téléchargez les lignes filtrées en CSV et poursuivez vos analyses dans un tableur.</p>
                         </article>
                         <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-                            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-slate-700"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" stroke-width="1.7"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+                            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-slate-700"><x-material-icon name="lock" class="h-5 w-5" /></span>
                             <h3 class="mt-5 text-base font-semibold text-slate-900">Accès protégé</h3>
                             <p class="mt-2 text-sm leading-6 text-slate-600">Votre espace privé et votre API sont protégés par l’authentification Sublytic.</p>
                         </article>
@@ -255,7 +258,7 @@
                 </section>
 
                 <section id="pourquoi-sublytic" class="mx-auto max-w-7xl px-5 py-20 text-center sm:px-8 sm:py-24">
-                    <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50"><x-application-logo class="h-8 w-8"/></span>
+                    <span class="mx-auto flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl bg-blue-50"><img src="{{ asset('images/sublytic-icon.png') }}" alt="" class="h-full w-full object-cover"></span>
                     <p class="mt-5 text-sm font-semibold uppercase tracking-[0.16em] text-blue-600">Fait pour voir plus clair</p>
                     <h2 class="mx-auto mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">Moins de tableurs. Plus de visibilité.</h2>
                     <p class="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-600">Sublytic réunit les signaux essentiels de votre activité d’abonnement dans une expérience simple, rapide et cohérente.</p>
@@ -271,8 +274,8 @@
 
             <footer class="border-t border-slate-200 bg-white">
                 <div class="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-7 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-                    <a href="{{ route('home') }}" class="flex items-center gap-2 font-semibold text-slate-800"><x-application-logo class="h-7 w-7"/>Sublytic</a>
-                    <p>© {{ now()->year }} Sublytic. L’essentiel de vos revenus récurrents.</p>
+                    <a href="{{ route('home') }}" class="flex items-center"><x-application-logo class="h-10 w-auto"/></a>
+                    <x-site-copyright />
                     <div class="flex items-center gap-4">
                         @guest
                             <a href="{{ route('login') }}" class="transition hover:text-blue-600">Connexion</a>

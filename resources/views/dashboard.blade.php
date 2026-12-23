@@ -72,11 +72,11 @@
                             </select>
                         </div>
                         <button type="submit" class="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50">
-                            <svg class="h-4 w-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 5h16M7 12h10m-7 7h4" stroke-width="1.8" stroke-linecap="round"/></svg>
+                            <x-material-icon name="filter_list" class="h-4 w-4 text-base text-slate-500" />
                             Filtrer
                         </button>
                         <a href="{{ route('subscriptions.export', ['plan_id' => $planId ?: null, 'days' => $days ?: null]) }}" class="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50">
-                            <svg class="h-4 w-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <x-material-icon name="download" class="h-4 w-4 text-base text-slate-500" />
                             Exporter
                         </a>
                         @if ($planId || $days)
@@ -93,7 +93,7 @@
                                 <p class="mt-2 text-2xl font-semibold tracking-tight text-slate-900">{{ number_format($mrr, 2, ',', ' ') }} <span class="text-base font-medium text-slate-500">€</span></p>
                                 <p class="mt-1 text-xs text-slate-400">Revenu récurrent (MRR)</p>
                             </div>
-                            <span class="rounded-lg bg-blue-50 p-2.5 text-blue-600"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 2v20m5-15H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+                            <span class="rounded-lg bg-blue-50 p-2.5 text-blue-600"><x-material-icon name="payments" class="h-5 w-5" /></span>
                         </div>
                     </article>
                     <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -103,7 +103,7 @@
                                 <p class="mt-2 text-2xl font-semibold tracking-tight text-slate-900">{{ number_format($activeCount, 0, ',', ' ') }}</p>
                                 <p class="mt-1 text-xs text-slate-400">Abonnements en cours</p>
                             </div>
-                            <span class="rounded-lg bg-emerald-50 p-2.5 text-emerald-600"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m16 0v-2a4 4 0 0 0-3-3.9M14 3.1a4 4 0 0 1 0 7.8M12 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                            <span class="rounded-lg bg-emerald-50 p-2.5 text-emerald-600"><x-material-icon name="groups" class="h-5 w-5" /></span>
                         </div>
                     </article>
                     <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -113,7 +113,7 @@
                                 <p class="mt-2 text-2xl font-semibold tracking-tight text-slate-900">{{ number_format($churnRate, 1, ',', ' ') }} <span class="text-base font-medium text-slate-500">%</span></p>
                                 <p class="mt-1 text-xs text-slate-400">Sur la période sélectionnée</p>
                             </div>
-                            <span class="rounded-lg bg-rose-50 p-2.5 text-rose-600"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 3v18h18M7 14l4-4 4 4 6-7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                            <span class="rounded-lg bg-rose-50 p-2.5 text-rose-600"><x-material-icon name="trending_down" class="h-5 w-5" /></span>
                         </div>
                     </article>
                     <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -123,7 +123,7 @@
                                 <p class="mt-2 text-2xl font-semibold tracking-tight text-slate-900">{{ number_format($newSignupCount, 0, ',', ' ') }}</p>
                                 <p class="mt-1 text-xs text-slate-400">Depuis le début de la période</p>
                             </div>
-                            <span class="rounded-lg bg-violet-50 p-2.5 text-violet-600"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 5v14m-7-7h14" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+                            <span class="rounded-lg bg-violet-50 p-2.5 text-violet-600"><x-material-icon name="person_add" class="h-5 w-5" /></span>
                         </div>
                     </article>
                 </section>
@@ -143,7 +143,7 @@
                                 </p>
                             </div>
                             <span class="inline-flex items-center gap-2 self-start rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-600 sm:self-center">
-                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2" stroke-width="1.7"/><path d="M16 2v4M8 2v4M3 10h18" stroke-width="1.7" stroke-linecap="round"/></svg>
+                                <x-material-icon name="calendar_month" class="h-4 w-4 text-base" />
                                 {{ $days ? $days.' derniers jours' : 'Toute la période' }}
                             </span>
                         </div>
@@ -207,9 +207,9 @@
                                 <article class="flex gap-3 py-4">
                                     <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full {{ $activity['status'] === 'canceled' ? 'bg-rose-50 text-rose-600' : 'bg-blue-50 text-blue-600' }}">
                                         @if ($activity['status'] === 'canceled')
-                                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5 12h14" stroke-width="2" stroke-linecap="round"/></svg>
+                                            <x-material-icon name="remove" class="h-4 w-4 text-base" />
                                         @else
-                                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 5v14m-7-7h14" stroke-width="2" stroke-linecap="round"/></svg>
+                                            <x-material-icon name="add" class="h-4 w-4 text-base" />
                                         @endif
                                     </span>
                                     <div class="min-w-0 flex-1">
